@@ -1,0 +1,10 @@
+{
+  "deepl": {
+    "api_key": "YOUR_DEEPL_API_KEY_HERE",
+    "api_type": "pro"
+  },
+  "server": {
+    "port": 3000
+  }
+}
+

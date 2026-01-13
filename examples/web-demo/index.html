@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>DeepL API Proxy Demo</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 20px;
+      color: #333;
+    }
+    
+    h1 { color: #2c3e50; text-align: center; }
+    
+    .form-group { margin-bottom: 20px; }
+    
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    
+    textarea, select {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #e1e1e1;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    
+    textarea:focus, select:focus {
+      outline: none;
+      border-color: #3498db;
+    }
+    
+    button {
+      background: #3498db;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      width: 100%;
+      margin: 20px 0;
+      transition: background-color 0.2s;
+    }
+    
+    button:hover { background: #2980b9; }
+    
+    .result {
+      background: #f8f9fa;
+      border: 2px solid #e9ecef;
+      border-radius: 6px;
+      padding: 15px;
+      margin-top: 20px;
+      min-height: 60px;
+      white-space: pre-wrap;
+    }
+    
+    .status {
+      text-align: center;
+      margin: 20px 0;
+      font-size: 14px;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <h1>DeepL Translation Demo</h1>
+
+  <div class="status" id="proxy-status">
+    Loading proxy configuration...
+  </div>
+  
+  <div class="form-group">
+    <label for="text">Text to translate:</label>
+    <textarea id="text" rows="4" placeholder="Enter text here...">Hello world! This is a test of the DeepL API proxy.</textarea>
+  </div>
+  
+  <div class="form-group">
+    <label for="sourceLang">From:</label>
+    <select id="sourceLang">
+      <option value="">Auto-detect</option>
+      <option value="AR">Arabic</option>
+      <option value="BG">Bulgarian</option>
+      <option value="CS">Czech</option>
+      <option value="DA">Danish</option>
+      <option value="DE">German</option>
+      <option value="EL">Greek</option>
+      <option value="EN">English</option>
+      <option value="ES">Spanish</option>
+      <option value="ET">Estonian</option>
+      <option value="FI">Finnish</option>
+      <option value="FR">French</option>
+      <option value="HE">Hebrew</option>
+      <option value="HU">Hungarian</option>
+      <option value="ID">Indonesian</option>
+      <option value="IT">Italian</option>
+      <option value="JA">Japanese</option>
+      <option value="KO">Korean</option>
+      <option value="LT">Lithuanian</option>
+      <option value="LV">Latvian</option>
+      <option value="NB">Norwegian Bokmål</option>
+      <option value="NL">Dutch</option>
+      <option value="PL">Polish</option>
+      <option value="PT">Portuguese</option>
+      <option value="RO">Romanian</option>
+      <option value="RU">Russian</option>
+      <option value="SK">Slovak</option>
+      <option value="SL">Slovenian</option>
+      <option value="SV">Swedish</option>
+      <option value="TH">Thai</option>
+      <option value="TR">Turkish</option>
+      <option value="UK">Ukrainian</option>
+      <option value="VI">Vietnamese</option>
+      <option value="ZH">Chinese</option>
+    </select>
+  </div>
+  
+  <div class="form-group">
+    <label for="targetLang">To:</label>
+    <select id="targetLang">
+      <option value="AR">Arabic</option>
+      <option value="BG">Bulgarian</option>
+      <option value="CS">Czech</option>
+      <option value="DA">Danish</option>
+      <option value="DE">German</option>
+      <option value="EL">Greek</option>
+      <option value="EN-GB">English (British)</option>
+      <option value="EN-US">English (American)</option>
+      <option value="ES">Spanish</option>
+      <option value="ET">Estonian</option>
+      <option value="FI">Finnish</option>
+      <option value="FR">French</option>
+      <option value="HE">Hebrew</option>
+      <option value="HU">Hungarian</option>
+      <option value="ID">Indonesian</option>
+      <option value="IT">Italian</option>
+      <option value="JA">Japanese</option>
+      <option value="KO">Korean</option>
+      <option value="LT">Lithuanian</option>
+      <option value="LV">Latvian</option>
+      <option value="NB">Norwegian Bokmål</option>
+      <option value="NL">Dutch</option>
+      <option value="PL">Polish</option>
+      <option value="PT-BR">Portuguese (Brazilian)</option>
+      <option value="PT-PT">Portuguese (European)</option>
+      <option value="RO">Romanian</option>
+      <option value="RU">Russian</option>
+      <option value="SK">Slovak</option>
+      <option value="SL">Slovenian</option>
+      <option value="SV">Swedish</option>
+      <option value="TH">Thai</option>
+      <option value="TR">Turkish</option>
+      <option value="UK">Ukrainian</option>
+      <option value="VI">Vietnamese</option>
+      <option value="ZH-HANS">Chinese (Simplified)</option>
+      <option value="ZH-HANT">Chinese (Traditional)</option>
+    </select>
+  </div>
+  
+  <button onclick="translateText()">Translate</button>
+  
+  <div class="form-group">
+    <label>Translation:</label>
+    <div id="result" class="result">Click "Translate" to see the result...</div>
+  </div>
+
+  <script src="client.js"></script>
+</body>
+</html>
